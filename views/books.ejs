@@ -1,0 +1,34 @@
+
+<h2>Список виданих книг</h2>
+
+<% if (books.length === 0) { %>
+    <p>Пусто. Додайте перший запис.</p>
+<% } else { %>
+    <table>
+        <thead>
+        <tr>
+            <th>Назва</th>
+            <th>Читач</th>
+            <th>Дата видачі</th>
+            <th>Дата повернення</th>
+            <th>Дії</th>
+        </tr>
+        </thead>
+        <tbody>
+        <% books.forEach(book => { %>
+            <tr>
+                <td><a href="/books/<%= book._id %>"><%= book.title %></a></td>
+                <td><%= book.reader %></td>
+                <td><%= book.issueDate ? book.issueDate.toISOString().slice(0,10) : '' %></td>
+                <td><%= book.returnDate ? book.returnDate.toISOString().slice(0,10) : '—' %></td>
+                <td>
+                    <a href="/edit/<%= book._id %>">Edit</a>
+                    <form action="/books/<%= book._id %>?_method=DELETE" method="POST" style="display:inline;">
+                        <button type="submit" onclick="return confirm('Видалити запис?')">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        <% }) %>
+        </tbody>
+    </table>
+<% } %>

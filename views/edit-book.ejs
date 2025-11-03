@@ -1,0 +1,10 @@
+
+<h2>Редагувати запис</h2>
+
+<form action="/edit/<%= book._id %>?_method=PUT" method="POST">
+    <label>Назва:<br/><input type="text" name="title" value="<%= book.title %>" required></label><br/><br/>
+    <label>Читач:<br/><input type="text" name="reader" value="<%= book.reader %>" required></label><br/><br/>
+    <label>Дата видачі:<br/><input type="date" name="issueDate" value="<%= book.issueDate ? book.issueDate.toISOString().slice(0,10) : '' %>" required></label><br/><br/>
+    <label>Дата повернення:<br/><input type="date" name="returnDate" value="<%= book.returnDate ? book.returnDate.toISOString().slice(0,10) : '' %>"></label><br/><br/>
+    <button type="submit">Зберегти</button>
+</form>

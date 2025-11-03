@@ -1,0 +1,13 @@
+
+<h2>Запис: <%= book.title %></h2>
+
+<ul>
+    <li><strong>Читач:</strong> <%= book.reader %></li>
+    <li><strong>Дата видачі:</strong> <%= book.issueDate ? book.issueDate.toISOString().slice(0,10) : '—' %></li>
+    <li><strong>Дата повернення:</strong> <%= book.returnDate ? book.returnDate.toISOString().slice(0,10) : '—' %></li>
+</ul>
+
+<a href="/edit/<%= book._id %>">Редагувати</a>
+<form action="/books/<%= book._id %>?_method=DELETE" method="POST" style="display:inline;">
+    <button type="submit" onclick="return confirm('Видалити запис?')">Видалити</button>
+</form>

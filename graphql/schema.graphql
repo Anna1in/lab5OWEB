@@ -1,0 +1,21 @@
+scalar Date
+
+type Book {
+    _id: ID!
+    title: String!
+    reader: String!
+    issueDate: Date!
+    createdAt: Date
+    updatedAt: Date
+}
+
+type Query {
+    getBook(_id: ID!): Book
+    getAllBooks: [Book]
+}
+
+type Mutation {
+    createBook(title: String!, reader: String!, issueDate: Date!): Book
+    updateBook(_id: ID!, title: String, reader: String, issueDate: Date): Book
+    deleteBook(_id: ID!): Boolean
+}

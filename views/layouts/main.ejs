@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+    <h1><a href="/books">Бібліотека</a></h1>
+    <nav>
+        <a href="/books">Список</a> |
+        <a href="/add-book">Додати запис</a> |
+        <a href="/api/books">API JSON</a>
+    </nav>
+    <hr />
+</header>
+
+<main>
+    <%- body %>
+</main>
+
+<footer>
+    <hr />
+    <small>CRUD demo — NodeJS, Express, MongoDB</small>
+</footer>
+</body>
+</html>
